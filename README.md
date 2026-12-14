@@ -83,7 +83,7 @@ food-ordering-monolithic-URK24CS9049/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/food-ordering-monolithic-URK24CS9049.git
+git clone https://github.com/Praneeth23-star/food-ordering-monolithic-URK24CS9049.git
 ```
 
 ### Step 2: Open the Project Folder
