@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Foodie Express</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Foodie Express</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>Order Tracking</h2>
+
+    <div class="feature-card">
+        <h3>Order #{{ order.id }}</h3>
+        <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+        <p><strong>Order Amount:</strong> ₹{{ "%.2f"|format(order.total_amount) }}</p>
+        <p><strong>Order Status:</strong> {{ order.order_status }}</p>
+
+        <hr>
+
+        <h3>Current Tracking Status</h3>
+
+        {% if tracking %}
+            <p>{{ tracking.tracking_status }}</p>
+            <p><strong>Last Updated:</strong> {{ tracking.updated_at }}</p>
+        {% else %}
+            <p>Tracking information is not available yet.</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Delivery Information</h3>
+
+        {% if delivery %}
+            <p><strong>Delivery Person:</strong>
+                {{ delivery.delivery_person or "Not Assigned" }}
+            </p>
+            <p><strong>Delivery Status:</strong>
+                {{ delivery.delivery_status }}
+            </p>
+        {% else %}
+            <p>Delivery information is not available yet.</p>
+        {% endif %}
+
+        <br>
+        <a href="{{ url_for('order_success', order_id=order.id) }}" class="btn">
+            View Order Details
+        </a>
+
+        <a href="{{ url_for('menu') }}" class="btn">
+            Continue Shopping
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

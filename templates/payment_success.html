@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status - Foodie Express</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Foodie Express</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="feature-card">
+        <h2>Payment Details</h2>
+
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Amount:</strong> ₹{{ "%.2f"|format(order.total_amount) }}</p>
+
+        {% if payment %}
+            <p><strong>Payment Method:</strong> {{ payment.payment_method }}</p>
+            <p><strong>Payment Status:</strong> {{ payment.payment_status }}</p>
+        {% else %}
+            <p>Payment details are not available.</p>
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('order_success', order_id=order.id) }}" class="btn">
+            View Order
+        </a>
+
+        <a href="{{ url_for('track_order', order_id=order.id) }}" class="btn">
+            Track Order
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

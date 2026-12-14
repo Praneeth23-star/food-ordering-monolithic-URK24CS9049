@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - Foodie Express</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Foodie Express</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>Order Placed Successfully!</h2>
+
+    <div class="feature-card">
+        <h3>Order #{{ order.id }}</h3>
+
+        <p><strong>Order Date:</strong> {{ order.order_date }}</p>
+        <p><strong>Order Status:</strong> {{ order.order_status }}</p>
+
+        <h3>Ordered Items</h3>
+
+        {% for item in order_items %}
+            <p>
+                {{ item.item_name }} -
+                {{ item.quantity }} ×
+                ₹{{ "%.2f"|format(item.price) }}
+                = ₹{{ "%.2f"|format(item.subtotal) }}
+            </p>
+        {% endfor %}
+
+        <hr>
+
+        <h3>Total: ₹{{ "%.2f"|format(order.total_amount) }}</h3>
+
+        <br>
+
+        <a href="{{ url_for('track_order', order_id=order.id) }}" class="btn">
+            Track Order
+        </a>
+
+        <a href="{{ url_for('delivery_management', order_id=order.id) }}" class="btn">
+            Delivery Management
+        </a>
+
+        <a href="{{ url_for('menu') }}" class="btn">
+            Continue Shopping
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

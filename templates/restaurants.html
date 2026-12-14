@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants - Foodie Express</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Foodie Express</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/restaurants">Restaurants</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>Available Restaurants</h2>
+
+    <div class="features">
+        {% for restaurant in restaurants %}
+            <div class="feature-card">
+                <h3>{{ restaurant.name }}</h3>
+                <p>{{ restaurant.address }}</p>
+                <p>Phone: {{ restaurant.phone }}</p>
+                <a href="{{ url_for('menu') }}" class="btn">View Menu</a>
+            </div>
+        {% else %}
+            <p>No restaurants available.</p>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

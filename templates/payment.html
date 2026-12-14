@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Foodie Express</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Foodie Express</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="features">
+
+    <h2>Payment Management</h2>
+
+    <div class="feature">
+
+        <h3>Order ID: #{{ order['id'] }}</h3>
+
+        <h2>Total Amount: ₹{{ order['total_amount'] }}</h2>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <h3>Select Payment Method</h3>
+
+            <p>
+                <input type="radio" name="payment_method"
+                       value="Cash on Delivery" required>
+                Cash on Delivery
+            </p>
+
+            <p>
+                <input type="radio" name="payment_method"
+                       value="UPI" required>
+                UPI (Simulated)
+            </p>
+
+            <p>
+                <input type="radio" name="payment_method"
+                       value="Card" required>
+                Debit / Credit Card (Simulated)
+            </p>
+
+            <br>
+
+            <button type="submit" class="btn">
+                Confirm Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>Foodie Express | Online Food Ordering System</p>
+</footer>
+
+</body>
+</html>

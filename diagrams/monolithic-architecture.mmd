@@ -1,0 +1,29 @@
+
+flowchart TD
+    A["Customer / User"] --> B["Web Browser"]
+
+    B --> C["Frontend Layer<br/>HTML, CSS, JavaScript"]
+
+    C --> D["Single Flask Application<br/>app.py"]
+
+    subgraph M["Monolithic Application – All Modules"]
+        D --> E["1. User Management"]
+        D --> F["2. Restaurant Management"]
+        D --> G["3. Menu Management"]
+        D --> H["4. Shopping Cart"]
+        D --> I["5. Order Management"]
+        D --> J["6. Payment Management"]
+        D --> K["7. Order Tracking"]
+        D --> L["8. Delivery Management"]
+    end
+
+    E --> N[("Shared SQLite Database")]
+    F --> N
+    G --> N
+    H --> N
+    I --> N
+    J --> N
+    K --> N
+    L --> N
+
+    N --> O["Stored Data<br/>Users, Restaurants, Menu,<br/>Cart, Orders, Payments,<br/>Tracking and Delivery"]
